@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games Dashboard — Akshat</title>
+<meta name="description" content="Three educational games by Akshat: ABCD Test, Chai pe Charcha and Class VI Hurdle Race.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://2025akshat-lang.github.io/Akshat/games/gamedashboard.html">
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body{margin:0}
+body{padding:32px clamp(16px,4vw,56px);background:#f3f6f5;color:#202b29;min-height:100vh}
+.page-header{max-width:1600px;margin:0 auto 24px}
+.page-header h1{margin:0;font-size:clamp(24px,4vw,34px);font-weight:600;line-height:1.2}
+.page-header p{margin:8px 0 0;color:#64736f;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;max-width:1600px;margin:0 auto}
+.card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #dce5e2;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{border-color:#8eaaa3;box-shadow:0 4px 14px rgba(32,55,49,.08)}
+.thumb{width:100%;aspect-ratio:300/190;background:#e8efec;border:0;padding:0;cursor:pointer;display:block}
+.thumb svg{width:100%;height:100%;display:block}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.title{font-size:16px;font-weight:600;margin:0}
+.desc{font-size:13px;color:#64736f;margin:0;line-height:1.45;flex:1}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn{font-weight:500;font-size:13px;line-height:1;font-family:inherit;padding:9px 14px;border-radius:7px;border:0;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:#28675e;color:#fff}.btn.primary:hover{background:#1d514a}
+.btn.soft{background:#e8f0ed;color:#28675e}.btn.soft:hover{background:#dce9e5}
+
+/* full-view player */
+.modal{display:none;position:fixed;inset:0;z-index:9999;background:#0d1412;flex-direction:column}
+.modal.open{display:flex}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border-bottom:1px solid #dce5e2;flex-wrap:wrap}
+.bar .name{font-weight:600;color:#28675e;font-size:15px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .count{font-size:12px;color:#64736f}
+.bar .btn{padding:8px 12px;font-size:12px}
+.bar .close{background:#f0e7e5;color:#794c47}.bar .close:hover{background:#e7d8d5}
+.stage{flex:1;min-height:0;background:#fff}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:560px){.bar .name{flex-basis:100%}}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Games</h1>
+  <p>Pick a game. It opens in a full-screen player, with Next and Previous to move between games.</p>
+</header>
+
+<main class="grid" id="grid">
+
+  <article class="card" data-game="abcd">
+    <button class="thumb" type="button" aria-label="Play ABCD Test">
+      <svg viewBox="0 0 300 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="300" height="190" fill="#1e1b4b"/>
+        <rect x="35" y="65" width="50" height="60" rx="8" fill="#ef4444"/><text x="52" y="105" fill="#fff" font-size="28" font-weight="bold">A</text>
+        <rect x="95" y="65" width="50" height="60" rx="8" fill="#22c55e"/><text x="112" y="105" fill="#fff" font-size="28" font-weight="bold">B</text>
+        <rect x="155" y="65" width="50" height="60" rx="8" fill="#3b82f6"/><text x="172" y="105" fill="#fff" font-size="28" font-weight="bold">C</text>
+        <rect x="215" y="65" width="50" height="60" rx="8" fill="#facc15"/><text x="232" y="105" fill="#1e1b4b" font-size="28" font-weight="bold">D</text>
+        <text x="95" y="35" fill="#a5b4fc" font-size="12" font-weight="bold">ABCD Learning Game</text>
+      </svg>
+    </button>
+    <div class="body">
+      <h2 class="title">ABCD Test</h2>
+      <p class="desc">A fun multiple-choice quiz game with A, B, C and D options.</p>
+      <div class="actions">
+        <button class="btn primary" type="button">Play</button>
+        <a class="btn soft" href="Abcd%20game.html" target="_blank" rel="noopener">New page</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-game="chai">
+    <button class="thumb" type="button" aria-label="Play Chai pe Charcha">
+      <svg viewBox="0 0 300 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="300" height="190" fill="#2a1b3d"/>
+        <path d="M95 50 Q102 38 95 28 T95 10" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round" opacity=".7" fill="none"/>
+        <path d="M115 45 Q122 33 115 23 T115 5" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round" opacity=".7" fill="none"/>
+        <rect x="65" y="75" width="85" height="65" rx="14" fill="#fb923c"/>
+        <path d="M150 85 C168 85 168 115 150 115" stroke="#fb923c" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <ellipse cx="107" cy="143" rx="55" ry="8" fill="#fdba74"/>
+        <circle cx="88" cy="98" r="5" fill="#1e1b4b"/><circle cx="120" cy="98" r="5" fill="#1e1b4b"/>
+        <circle cx="90" cy="96" r="1.5" fill="#fff"/><circle cx="122" cy="96" r="1.5" fill="#fff"/>
+        <circle cx="80" cy="106" r="4.5" fill="#f43f5e" opacity=".6"/><circle cx="128" cy="106" r="4.5" fill="#f43f5e" opacity=".6"/>
+        <path d="M98 106 Q104 114 110 106" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <polygon points="215,65 175,135 255,135" fill="#facc15" stroke="#eab308" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="203" cy="100" r="4.5" fill="#1e1b4b"/><circle cx="227" cy="100" r="4.5" fill="#1e1b4b"/>
+        <circle cx="204" cy="98" r="1.5" fill="#fff"/><circle cx="228" cy="98" r="1.5" fill="#fff"/>
+        <circle cx="195" cy="107" r="4" fill="#f43f5e" opacity=".6"/><circle cx="235" cy="107" r="4" fill="#f43f5e" opacity=".6"/>
+        <path d="M209 108 Q215 116 221 108 Z" fill="#1e1b4b"/>
+        <text x="80" y="172" fill="#fde047" font-size="14" font-weight="bold">Chai pe Charcha</text>
+      </svg>
+    </button>
+    <div class="body">
+      <h2 class="title">Chai pe Charcha</h2>
+      <p class="desc">A conversation-style learning game built around chai and nasta.</p>
+      <div class="actions">
+        <button class="btn primary" type="button">Play</button>
+        <a class="btn soft" href="Chai_nasta_games.html" target="_blank" rel="noopener">New page</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-game="hurdle">
+    <button class="thumb" type="button" aria-label="Play Class VI Hurdle Race">
+      <svg viewBox="0 0 300 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="300" height="190" fill="#0f172a"/>
+        <rect x="0" y="130" width="300" height="60" fill="#1e293b"/>
+        <line x1="0" y1="130" x2="300" y2="130" stroke="#22c55e" stroke-width="4"/>
+        <rect x="120" y="100" width="8" height="30" fill="#ef4444"/><rect x="128" y="100" width="8" height="30" fill="#fff"/><rect x="115" y="98" width="26" height="6" fill="#ef4444"/>
+        <rect x="220" y="100" width="8" height="30" fill="#ef4444"/><rect x="228" y="100" width="8" height="30" fill="#fff"/><rect x="215" y="98" width="26" height="6" fill="#ef4444"/>
+        <circle cx="70" cy="75" r="8" fill="#facc15"/>
+        <line x1="70" y1="83" x2="65" y2="105" stroke="#facc15" stroke-width="3"/>
+        <line x1="65" y1="105" x2="50" y2="115" stroke="#facc15" stroke-width="3"/>
+        <line x1="65" y1="105" x2="80" y2="110" stroke="#facc15" stroke-width="3"/>
+        <line x1="70" y1="90" x2="55" y2="98" stroke="#facc15" stroke-width="3"/>
+        <line x1="70" y1="90" x2="85" y2="82" stroke="#facc15" stroke-width="3"/>
+        <text x="100" y="35" fill="#facc15" font-size="12" font-weight="bold">Hurdle Race</text>
+      </svg>
+    </button>
+    <div class="body">
+      <h2 class="title">Class VI Hurdle Race</h2>
+      <p class="desc">Jump the hurdles by answering Class VI questions correctly.</p>
+      <div class="actions">
+        <button class="btn primary" type="button">Play</button>
+        <a class="btn soft" href="Hurdle-Race.html" target="_blank" rel="noopener">New page</a>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Game player">
+  <div class="bar">
+    <span class="name" id="mName">Game</span>
+    <span class="count" id="mCount"></span>
+    <button class="btn soft" id="prev" type="button">&larr; Previous</button>
+    <button class="btn soft" id="next" type="button">Next &rarr;</button>
+    <button class="btn soft" id="full" type="button">Full screen</button>
+    <a class="btn soft" id="newtab" href="#" target="_blank" rel="noopener">New page</a>
+    <button class="btn close" id="close" type="button">Close</button>
+  </div>
+  <div class="stage" id="stage"><iframe id="frame" title="Game" allow="fullscreen; autoplay"></iframe></div>
+</div>
+
+<script>
+(function () {
+  var games = [
+    { id: 'abcd',   title: 'ABCD Test',            file: 'Abcd%20game.html' },
+    { id: 'chai',   title: 'Chai pe Charcha',      file: 'Chai_nasta_games.html' },
+    { id: 'hurdle', title: 'Class VI Hurdle Race', file: 'Hurdle-Race.html' }
+  ];
+  var modal = document.getElementById('modal'), frame = document.getElementById('frame');
+  var cur = -1;
+
+  function show(i) {
+    cur = (i + games.length) % games.length;
+    var g = games[cur];
+    document.getElementById('mName').textContent = g.title;
+    document.getElementById('mCount').textContent = (cur + 1) + ' / ' + games.length;
+    document.getElementById('newtab').href = g.file;
+    frame.src = g.file;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    try { history.replaceState(null, '', '#' + g.id); } catch (e) {}
+  }
+  function close() {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    modal.classList.remove('open');
+    frame.src = 'about:blank';
+    document.body.style.overflow = '';
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
+  function indexOf(id) { for (var i = 0; i < games.length; i++) if (games[i].id === id) return i; return -1; }
+
+  document.querySelectorAll('.card').forEach(function (card) {
+    var i = indexOf(card.dataset.game);
+    card.querySelector('.thumb').addEventListener('click', function () { show(i); });
+    card.querySelector('.btn.primary').addEventListener('click', function () { show(i); });
+  });
+  document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('close').addEventListener('click', close);
+  document.getElementById('full').addEventListener('click', function () {
+    var el = document.getElementById('stage');
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (el.requestFullscreen) { el.requestFullscreen(); }
+    else if (frame.webkitRequestFullscreen) { frame.webkitRequestFullscreen(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+  });
+  var start = indexOf((location.hash || '').slice(1));
+  if (start > -1) show(start);
+})();
+</script>
+</body>
+</html>
